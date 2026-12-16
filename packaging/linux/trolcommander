@@ -3,7 +3,7 @@
 # - X11 display available (local login, xrdp, Xwayland-enabled GNOME): run directly.
 # - Wayland-only session (e.g. gnome-shell --no-x11): Java/Swing needs X11, so start a
 #   private rootful Xwayland window, run trolCommander inside it, tear it down on exit.
-APP=/opt/trolcommander/bin/trolcommander
+APP=${TROLCOMMANDER_APP:-/opt/trolcommander/bin/trolcommander}
 
 if [ -n "$DISPLAY" ] || [ -z "$WAYLAND_DISPLAY" ] || ! command -v Xwayland >/dev/null; then
     exec "$APP" "$@"

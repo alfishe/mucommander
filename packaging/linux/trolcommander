@@ -18,7 +18,7 @@ XPID=$!
 cleanup() { kill "$XPID" 2>/dev/null; rm -rf "$tmp"; }
 trap cleanup EXIT INT TERM HUP
 
-if ! read -r -t 15 num <"$tmp/fd" || [ -z "$num" ]; then
+if ! read -r -t 60 num <"$tmp/fd" || [ -z "$num" ]; then
     echo "trolcommander: failed to start Xwayland" >&2
     exit 1
 fi

@@ -10,4 +10,5 @@ Categories=System;FileTools;FileManager;
 MimeType=inode/directory;
 Keywords=file;manager;commander;explorer;
 StartupNotify=true
-StartupWMClass=trolCommander
+# on Wayland-only sessions the visible window is the rootful Xwayland; X11 sessions match by the file name
+StartupWMClass=org.freedesktop.Xwayland

@@ -405,9 +405,8 @@ Version: ${debVersion}
 Architecture: all
 Maintainer: ${maintainer}
 Installed-Size: ${sizeKb}
-Depends: java21-runtime | openjdk-21-jre
-Recommends: libsecret-tools
-Suggests: xwayland, xdotool
+Depends: java21-runtime | openjdk-21-jre, xdotool
+Recommends: libsecret-tools, xwayland
 Section: utils
 Priority: optional
 Homepage: https://github.com/alfishe/mucommander

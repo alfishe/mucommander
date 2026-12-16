@@ -29,10 +29,14 @@ unset WAYLAND_DISPLAY
 if command -v xdotool >/dev/null; then
     (
         for _ in $(seq 1 60); do
-            wid=$(xdotool search --onlyvisible --classname com-mucommander-TrolCommander 2>/dev/null | head -1)
-            if [ -n "$wid" ] && xdotool getwindowname "$wid" 2>/dev/null | grep -q ' - trolCommander$'; then
+            wid=$(xdotool search --onlyvisible --name ' - trolCommander$' 2>/dev/null | head -1)
+            if [ -n "$wid" ]; then
                 read -r w h < <(xdotool getdisplaygeometry)
-                xdotool windowmove "$wid" 0 0 windowsize "$wid" "$w" "$h"
+                # the application sets its saved size after showing the window: hold ours for a while
+                for _ in $(seq 1 10); do
+                    xdotool windowmove "$wid" 0 0 windowsize "$wid" "$w" "$h"
+                    sleep 0.5
+                done
                 break
             fi
             sleep 0.5

@@ -10,4 +10,4 @@ Categories=System;FileTools;FileManager;
 MimeType=inode/directory;
 Keywords=file;manager;commander;explorer;
 StartupNotify=true
-StartupWMClass=com-mucommander-TrolCommander
+StartupWMClass=trolCommander
